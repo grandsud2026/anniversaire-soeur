@@ -2,27 +2,18 @@
 const CONTENU = {
   prenom: "Natalia",
   age: "21",
-  naissance: "2005",
   date: "02.12.2026",
-  // Les 4 lignes du grand titre de la 2e page (les mots entre * sont en rouge)
-  titre: ["21 ans et toujours", "la plus *drôle*", "de la famille,", "*joyeux anniversaire*"],
-  message: "Natalia, 21 ans ! Merci d'être toi : drôle, généreuse et toujours là. Je te souhaite une année pleine de rires, d'aventures et de tout ce qui te rend heureuse. Je suis tellement fière d'être ta sœur. Je t'aime fort.",
+  message: "Natalia,\n\n21 ans ! Merci d'être toi : drôle, généreuse et toujours là. Je te souhaite une année pleine de rires, d'aventures et de tout ce qui te rend heureuse.\n\nJe t'aime fort.",
   signature: "Paola",
-  // Le sommaire à gauche : ce que j'aime chez toi
-  qualites: [
-    ["Drôle", "∞"], ["Généreuse", "05—26"], ["Solaire", "24/7"], ["Têtue", "un peu"],
-    ["Loyale", "toujours"], ["Stylée", "21"], ["Rêveuse", "05"], ["Ma sœur", "♥"],
-  ],
-  // 8 emplacements photo : mets tes fichiers dans photos/ et remplis "fichier"
+  // Mets tes photos dans le dossier photos/ puis ajoute-les ici
   photos: [
-    { fichier: "", tag: "Souvenir / Enfance",   titre: "Natalia",         lieu: "Lieu", annee: "2010" },
-    { fichier: "", tag: "Portrait",             titre: "Natalia — 21",    lieu: "",     annee: "2026" },
-    { fichier: "", tag: "Vacances",             titre: "Été",             lieu: "",     annee: "20—" },
-    { fichier: "", tag: "Fête",                 titre: "Nous deux",       lieu: "",     annee: "20—" },
-    { fichier: "", tag: "Souvenir",             titre: "Famille",         lieu: "",     annee: "20—" },
-    { fichier: "", tag: "Portrait / Studio",    titre: "Natalia",         lieu: "",     annee: "20—" },
-    { fichier: "", tag: "Détail",               titre: "",                lieu: "",     annee: "" },
-    { fichier: "", tag: "Souvenir",             titre: "",                lieu: "",     annee: "" },
+    // { fichier: "photos/1.jpg", note: "été 2015", legende: "Natalia, Marseille", annee: "2015" },
+  ],
+  raisons: [
+    "ton rire qui contamine tout le monde",
+    "tu es toujours là quand il faut",
+    "tes conseils (même quand je ne les suis pas)",
+    "nos fous rires pour rien",
   ],
   proches: [
     // { nom: "Maman", mot: "Joyeux anniversaire ma chérie !" },
