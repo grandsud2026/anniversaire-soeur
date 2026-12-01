@@ -86,7 +86,7 @@ svg.objet { width: var(--w, 120px); height: auto; }
 .polaroids figure { margin: 0; text-align: center; transform: translateY(var(--dy)) rotate(var(--r)); transition: transform .3s; }
 .polaroids figure:hover { transform: translateY(var(--dy)) rotate(0) scale(1.05); }
 .cadre { background: #fbfaf5; padding: 12px 12px 48px; border-radius: 3px; position: relative; box-shadow: 0 12px 24px #000a; }
-.cadre img, .vide { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; }
+.cadre img, .vide { width: 100%; aspect-ratio: 1; object-fit: cover; object-position: center 30%; display: block; }
 .vide { background: linear-gradient(135deg, #3a3a3a, #1c1c1c); color: #888; display: grid; place-items: center; font-style: italic; }
 .cadre .note { position: absolute; left: 14px; bottom: 8px; font: 700 1.5rem var(--main); color: #1f3aa8; }
 figcaption { margin-top: .8rem; font-size: 1.1rem; line-height: 1.1; }
@@ -110,3 +110,5 @@ footer { text-align: center; padding: 3rem 1rem; border-top: 1px solid #333; fon
   .hero .vinyle-bloc { left: 68%; top: 50%; }
   .hero .cerises { left: 46%; top: 66%; }
 }
+.polaroids { grid-template-columns: repeat(3, minmax(0, 270px)); justify-content: space-around; }
+@media (max-width: 800px) { .polaroids { grid-template-columns: repeat(2, 1fr); gap: 2rem 1rem; } .cadre .note { font-size: 1.1rem; } }
