@@ -1,87 +1,67 @@
 const C = CONTENU;
 const $ = id => document.getElementById(id);
-const remplir = (cls, val) => document.querySelectorAll(cls).forEach(e => {
-  e.textContent = cls === ".js-prenom" && e.closest(".pochette") ? val.toUpperCase() : val;
-});
-remplir(".js-prenom", C.prenom); remplir(".js-age", C.age); remplir(".js-date", C.date);
-document.title = C.prenom + " Archive · " + C.age;
+const fill = (sel, v) => document.querySelectorAll(sel).forEach(e => e.textContent = v);
+fill(".js-prenom", C.prenom); fill(".js-age", C.age); fill(".js-date", C.date); fill(".js-naissance", C.naissance);
+document.title = C.prenom + " / Archive";
 $("message").textContent = C.message;
 $("signature").textContent = C.signature;
 
-// Perles avec le prénom
-const perles = $("perles");
-[...C.prenom.toUpperCase()].forEach((l, i) => {
-  const s = document.createElement("span"); s.textContent = l; perles.appendChild(s);
-  if (i === 1 || i === C.prenom.length - 3) { const c = document.createElement("span"); c.textContent = "♥"; c.className = "coeur"; perles.appendChild(c); }
+// Grand titre avec mots en rouge
+C.titre.forEach(l => {
+  const ligne = document.createElement("span");
+  l.split(/(\*[^*]+\*)/).forEach(m => {
+    if (!m) return;
+    const s = document.createElement("span");
+    if (m.startsWith("*")) { s.className = "rouge"; m = m.slice(1, -1); }
+    s.textContent = m; ligne.appendChild(s);
+  });
+  $("titre").appendChild(ligne);
 });
 
-// Mots croisés
-const grille = $("grille"), mot = C.prenom.toUpperCase().slice(0, 8);
-for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) {
-  const d = document.createElement("div");
-  const noir = (r * 3 + c * 5) % 7 === 0 && r !== 3;
-  if (noir) d.className = "noir"; else if (r === 3 && mot[c]) d.textContent = mot[c];
-  else if (c === 5 && r > 3 && r < 6) d.textContent = C.age[r - 4] || "";
-  grille.appendChild(d);
-}
-
-// Polaroïds
-const galerie = $("galerie");
-const photos = C.photos.length ? C.photos : Array.from({ length: 6 }, (_, i) => ({ note: "photo " + (i + 1), legende: "Légende, Lieu", annee: "20…" }));
-photos.forEach((p, i) => {
-  const f = document.createElement("figure");
-  f.style.setProperty("--r", [-2, 1.5, -1, 2, -1.5, 1][i % 6] + "deg");
-  f.style.setProperty("--dy", [10, 30, 0, 20, 40, 5][i % 6] + "px");
-  f.innerHTML = `<div class="cadre">${p.fichier ? `<img src="${p.fichier}" alt="" loading="lazy">` : `<div class="vide">photo à venir</div>`}<span class="note"></span></div><figcaption><span class="leg"></span><br><span class="an"></span></figcaption>`;
-  f.querySelector(".note").textContent = p.note || "";
-  f.querySelector(".leg").textContent = p.legende || "";
-  f.querySelector(".an").textContent = p.annee || "";
-  galerie.appendChild(f);
+// Sommaire
+C.qualites.forEach(([mot, sup], i) => {
+  const li = document.createElement("li");
+  if (i % 2) li.className = "it";
+  li.textContent = mot;
+  const s = document.createElement("sup"); s.textContent = "[ " + sup + " ]"; li.appendChild(s);
+  $("sommaire").appendChild(li);
 });
 
-// Notes
-const papiers = ["#f3df7c", "#f6c9d8", "#cfe0f7", "#f2efe6", "#e9b9a4"];
-function note(parent, texte, auteur, i) {
-  const n = document.createElement("div"); n.className = "note-papier";
-  n.style.setProperty("--c", papiers[i % papiers.length]);
-  n.style.setProperty("--r", [-3, 2, -1.5, 3, -2][i % 5] + "deg");
-  const p = document.createElement("p"); p.textContent = texte; n.appendChild(p);
-  if (auteur) { const a = document.createElement("span"); a.textContent = "— " + auteur; n.appendChild(a); }
-  parent.appendChild(n);
-}
-C.raisons.forEach((r, i) => note($("raisons"), r, null, i));
+// Photos
+document.querySelectorAll("figure.ph").forEach(f => {
+  const i = +f.dataset.i, p = C.photos[i] || {};
+  const zone = document.createElement("div"); zone.className = "img";
+  if (p.fichier) { const im = document.createElement("img"); im.src = p.fichier; im.alt = p.titre || ""; im.loading = "lazy"; zone.appendChild(im); }
+  else zone.innerHTML = `<span class="mono">photo ${String(i + 1).padStart(2, "0")}</span>`;
+  f.prepend(zone);
+  if (p.tag || p.titre) {
+    const cap = document.createElement("figcaption"); cap.className = "mono";
+    cap.innerHTML = `<span class="t"></span><span class="l"><b></b><i></i></span>`;
+    cap.querySelector(".t").textContent = p.tag || "";
+    cap.querySelector("b").textContent = p.titre || "";
+    cap.querySelector("i").textContent = [p.lieu, p.annee].filter(Boolean).join(" /");
+    f.appendChild(cap);
+  }
+});
+
+// Proches
 if (!C.proches.length) $("bloc-proches").remove();
-else C.proches.forEach((p, i) => note($("proches"), p.mot, p.nom, i + 2));
-
-// Objets déplaçables
-document.querySelectorAll(".hero .objet").forEach(o => {
-  let sx, sy, ox, oy, bouge;
-  o.addEventListener("pointerdown", e => {
-    sx = e.clientX; sy = e.clientY; ox = o.offsetLeft; oy = o.offsetTop; bouge = false;
-    o.setPointerCapture(e.pointerId); o.classList.add("tenu");
-  });
-  o.addEventListener("pointermove", e => {
-    if (!o.classList.contains("tenu")) return;
-    const dx = e.clientX - sx, dy = e.clientY - sy;
-    if (Math.abs(dx) + Math.abs(dy) > 4) bouge = true;
-    o.style.left = ox + dx + "px"; o.style.top = oy + dy + "px";
-  });
-  o.addEventListener("pointerup", () => o.classList.remove("tenu"));
-  o.addEventListener("click", e => { if (bouge) e.preventDefault(); });
+else C.proches.forEach(p => {
+  const d = document.createElement("blockquote"); d.className = "mono";
+  const t = document.createElement("p"); t.textContent = p.mot;
+  const c = document.createElement("cite"); c.textContent = p.nom;
+  d.append(t, c); $("proches").appendChild(d);
 });
 
-// Confettis en papier
+// Confettis rouges / crème / noirs
 const cv = $("confettis"), ctx = cv.getContext("2d");
 let parts = [];
-const couleurs = ["#f3df7c", "#f6c9d8", "#c8102e", "#8fa9ef", "#f2efe6", "#e8735f"];
+const couleurs = ["#c8102e", "#e23b3b", "#f1ece1", "#111", "#8a0d1f"];
 function taille() { cv.width = innerWidth; cv.height = innerHeight; }
 addEventListener("resize", taille); taille();
 function lancer(n) {
-  for (let i = 0; i < n; i++) parts.push({
-    x: Math.random() * cv.width, y: -20 - Math.random() * cv.height * .6,
-    vx: (Math.random() - .5) * 1.5, vy: 1.5 + Math.random() * 2.5,
-    w: 6 + Math.random() * 8, a: Math.random() * 6, c: couleurs[i % couleurs.length]
-  });
+  for (let i = 0; i < n; i++) parts.push({ x: Math.random() * cv.width, y: -20 - Math.random() * cv.height * .6,
+    vx: (Math.random() - .5) * 1.5, vy: 1.5 + Math.random() * 2.5, w: 6 + Math.random() * 8, a: Math.random() * 6, c: couleurs[i % couleurs.length] });
 }
 (function boucle() {
   ctx.clearRect(0, 0, cv.width, cv.height);
@@ -92,4 +72,4 @@ function lancer(n) {
   requestAnimationFrame(boucle);
 })();
 $("bouton-fete").addEventListener("click", () => lancer(260));
-setTimeout(() => lancer(120), 600);
+setTimeout(() => lancer(100), 700);

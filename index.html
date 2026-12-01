@@ -3,151 +3,79 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Natalia Archive · 21</title>
+<title>Natalia / Archive</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;1,6..96,400&family=Courier+Prime&family=Pinyon+Script&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <canvas id="confettis"></canvas>
 
-<nav>
-  <a href="#accueil">Accueil</a>
-  <a href="#souvenirs">Les souvenirs</a>
-  <a href="#messages">Les messages</a>
-  <a href="#lettre">La lettre</a>
-</nav>
+<main class="classeur">
 
-<header class="hero" id="accueil">
-  <h1><span class="js-prenom">Natalia</span><br>Archive</h1>
-  <p class="sous-titre"><span class="js-age">21</span> ans · <span class="js-date">02.12.2026</span></p>
-
-  <!-- Perles -->
-  <div class="objet perles" style="--x:3%;--y:14%;--r:-12deg" id="perles"></div>
-
-  <!-- Post-it -->
-  <div class="objet postit" style="--x:26%;--y:13%;--r:-4deg">
-    <span>joyeux<br>anniv ♡</span>
-  </div>
-
-  <!-- Ficelle -->
-  <svg class="objet ficelle" style="--x:36%;--y:7%;--r:0deg" viewBox="0 0 420 120" fill="none">
-    <path d="M10 70 C 80 20, 140 110, 210 60 S 330 10, 410 40" stroke="#e8735f" stroke-width="3" stroke-linecap="round"/>
-    <path d="M200 62 c -20 -25 -40 -5 -15 5 M200 62 c 20 -25 40 -5 15 5 M200 62 l -12 30 M200 62 l 14 28" stroke="#e8735f" stroke-width="3" stroke-linecap="round"/>
-  </svg>
-
-  <!-- Enveloppe -->
-  <a href="#lettre" class="objet enveloppe" style="--x:56%;--y:10%;--r:14deg" title="Ouvre-moi">
-    <div class="lettre"></div>
-    <div class="dos"></div>
-    <div class="rabat"></div>
-  </a>
-
-  <!-- Fleur bleue -->
-  <svg class="objet fleur" style="--x:1%;--y:36%;--r:15deg;--w:90px" viewBox="0 0 100 100">
-    <g fill="#8fa9ef" stroke="#6b85d6" stroke-width="1.5">
-      <ellipse cx="50" cy="25" rx="14" ry="24"/><ellipse cx="50" cy="25" rx="14" ry="24" transform="rotate(72 50 50)"/>
-      <ellipse cx="50" cy="25" rx="14" ry="24" transform="rotate(144 50 50)"/><ellipse cx="50" cy="25" rx="14" ry="24" transform="rotate(216 50 50)"/>
-      <ellipse cx="50" cy="25" rx="14" ry="24" transform="rotate(288 50 50)"/>
-    </g><circle cx="50" cy="50" r="7" fill="#f4e27a"/>
-  </svg>
-  <svg class="objet fleur" style="--x:84%;--y:22%;--r:-20deg;--w:46px" viewBox="0 0 100 100">
-    <g fill="#9fb4f5" stroke="#6b85d6" stroke-width="2">
-      <ellipse cx="50" cy="25" rx="14" ry="24"/><ellipse cx="50" cy="25" rx="14" ry="24" transform="rotate(72 50 50)"/>
-      <ellipse cx="50" cy="25" rx="14" ry="24" transform="rotate(144 50 50)"/><ellipse cx="50" cy="25" rx="14" ry="24" transform="rotate(216 50 50)"/>
-      <ellipse cx="50" cy="25" rx="14" ry="24" transform="rotate(288 50 50)"/>
-    </g><circle cx="50" cy="50" r="7" fill="#fff"/>
-  </svg>
-
-  <!-- Fleur séchée jaune -->
-  <svg class="objet fleur" style="--x:87%;--y:30%;--r:10deg;--w:150px" viewBox="0 0 120 160">
-    <path d="M60 80 Q 62 120 50 158" stroke="#5e6b3a" stroke-width="3" fill="none"/>
-    <g fill="#f1df9a" stroke="#d8bf6a" stroke-width="1.5">
-      <path d="M60 80 C 40 50 45 20 60 10 C 75 20 80 50 60 80Z"/>
-      <path d="M60 80 C 40 50 45 20 60 10 C 75 20 80 50 60 80Z" transform="rotate(60 60 80)"/>
-      <path d="M60 80 C 40 50 45 20 60 10 C 75 20 80 50 60 80Z" transform="rotate(120 60 80)"/>
-      <path d="M60 80 C 40 50 45 20 60 10 C 75 20 80 50 60 80Z" transform="rotate(180 60 80)"/>
-      <path d="M60 80 C 40 50 45 20 60 10 C 75 20 80 50 60 80Z" transform="rotate(240 60 80)"/>
-      <path d="M60 80 C 40 50 45 20 60 10 C 75 20 80 50 60 80Z" transform="rotate(300 60 80)"/>
-    </g><circle cx="60" cy="80" r="12" fill="#a8883c"/>
-  </svg>
-
-  <!-- Vinyle + pochette -->
-  <div class="objet vinyle-bloc" style="--x:64%;--y:40%;--r:-6deg">
-    <div class="vinyle"></div>
-    <div class="pochette">
-      <b class="js-prenom">NATALIA</b><b class="js-prenom">NATALIA</b><b class="js-prenom">NATALIA</b>
-      <i>face A · <span class="js-age">21</span></i>
-      <div class="codebarre"></div>
+  <!-- ===== Page 1 ===== -->
+  <article class="page page1">
+    <div class="tete">
+      <p class="kicker">Birthday issue<br>/since <span class="js-naissance"></span></p>
+      <div>
+        <h1><span class="js-prenom"></span>/<em>Archive</em></h1>
+        <p class="filtres mono">Tout / Souvenirs / Lettre / <span class="js-age"></span> ans</p>
+      </div>
+      <a href="#page2" class="voir mono">Lire la suite ↘</a>
     </div>
+
+    <div class="grille1">
+      <ol class="sommaire" id="sommaire"></ol>
+      <figure class="ph" data-i="0"></figure>
+      <div class="centre">
+        <h2 class="anton">Souvenirs<br>choisis</h2>
+        <figure class="ph grand" data-i="1">
+          <div class="bloc-rouge mono"><b><span class="js-prenom"></span> — <span class="js-age"></span> ans</b><br>Ce qui compte n'est pas l'âge, c'est la personne qu'on devient. Et tu deviens quelqu'un de formidable.</div>
+        </figure>
+      </div>
+      <div class="pile">
+        <figure class="ph" data-i="2"></figure>
+        <figure class="ph" data-i="3"></figure>
+      </div>
+      <figure class="ph" data-i="4"></figure>
+    </div>
+  </article>
+
+  <!-- ===== Anneaux ===== -->
+  <div class="anneaux" aria-hidden="true">
+    <i></i><i></i><i></i><i></i>
   </div>
 
-  <!-- Ticket -->
-  <div class="objet ticket" style="--x:18%;--y:60%;--r:-10deg">
-    <small>ADMIT ONE · BIRTHDAY</small>
-    <strong><span class="js-date">02.12.2026</span></strong>
-    <small>SIÈGE <span class="js-age">21</span> · RANG A</small>
-    <div class="codebarre"></div>
-  </div>
-  <div class="objet ticket ticket2" style="--x:28%;--y:68%;--r:8deg">
-    <small>ENTRÉE · FÊTE</small>
-    <strong>PG<span class="js-age">21</span></strong>
-    <small>NATALIA &amp; CO</small>
-  </div>
+  <!-- ===== Page 2 ===== -->
+  <article class="page page2" id="page2">
+    <div class="grille2">
+      <div class="gauche">
+        <h2 class="anton titre-geant" id="titre"></h2>
+        <div class="duo">
+          <figure class="ph" data-i="5"></figure>
+          <figure class="ph rouge" data-i="6"></figure>
+        </div>
+        <p class="lettre mono" id="message"></p>
+        <p class="signe">— <span id="signature"></span></p>
+      </div>
+      <div class="droite">
+        <figure class="ph haut" data-i="7"></figure>
+        <p class="script"><span>Joyeux</span><span>Anniversaire</span></p>
+      </div>
+    </div>
 
-  <!-- Coupelle -->
-  <div class="objet coupelle" style="--x:0%;--y:58%;--r:0deg"><span>♡</span></div>
+    <div class="proches" id="bloc-proches">
+      <h3 class="anton">Ils ont un mot pour toi</h3>
+      <div id="proches"></div>
+    </div>
 
-  <!-- Cerises -->
-  <svg class="objet cerises" style="--x:53%;--y:68%;--r:-8deg;--w:120px" viewBox="0 0 120 140">
-    <path d="M60 10 Q 40 50 35 95 M60 10 Q 80 60 85 100" stroke="#5a3b1d" stroke-width="3" fill="none"/>
-    <path d="M60 10 C 75 0 100 5 108 20 C 90 25 70 22 60 10Z" fill="#5fae45"/>
-    <circle cx="35" cy="105" r="24" fill="#c8102e"/><circle cx="85" cy="110" r="24" fill="#b30d27"/>
-    <ellipse cx="27" cy="97" rx="6" ry="4" fill="#fff" opacity=".6"/><ellipse cx="77" cy="102" rx="6" ry="4" fill="#fff" opacity=".6"/>
-  </svg>
+    <div class="pied">
+      <button id="bouton-fete" class="anton">Souffler les bougies ✦</button>
+      <p class="mono">Édition spéciale · <span class="js-date"></span> · fait avec amour</p>
+    </div>
+  </article>
 
-  <!-- Mots croisés -->
-  <div class="objet grille" style="--x:80%;--y:62%;--r:12deg" id="grille"></div>
-
-  <!-- Étiquette prix -->
-  <div class="objet etiquette" style="--x:66%;--y:76%;--r:-6deg"><span class="js-age">21</span> ans</div>
-
-  <button id="bouton-fete" class="objet bouton" style="--x:38%;--y:86%;--r:-3deg">souffler les bougies ✦</button>
-</header>
-
-<section class="archive" id="souvenirs">
-  <div class="intro">
-    <h2>Les<br>souvenirs</h2>
-    <p>Un petit morceau de nos archives, pour les <span class="js-age">21</span> ans de <span class="js-prenom">Natalia</span>.</p>
-  </div>
-  <div class="polaroids" id="galerie"></div>
-</section>
-
-<section class="archive" id="messages">
-  <div class="intro">
-    <h2>Ce que<br>j'aime<br>chez toi</h2>
-    <p>Liste non exhaustive.</p>
-  </div>
-  <div class="notes" id="raisons"></div>
-</section>
-
-<section class="archive" id="lettre">
-  <div class="intro">
-    <h2>La<br>lettre</h2>
-    <p>À lire le 2 décembre.</p>
-  </div>
-  <div class="papier-lettre">
-    <p id="message"></p>
-    <p class="signature" id="signature"></p>
-  </div>
-</section>
-
-<section class="archive" id="bloc-proches">
-  <div class="intro"><h2>Ils ont<br>un mot<br>pour toi</h2></div>
-  <div class="notes" id="proches"></div>
-</section>
-
-<footer><span class="js-prenom">Natalia</span> Archive · <span class="js-date">02.12.2026</span> · fait avec amour</footer>
+</main>
 
 <script src="contenu.js"></script>
 <script src="script.js"></script>
