@@ -112,3 +112,15 @@ footer { text-align: center; padding: 3rem 1rem; border-top: 1px solid #333; fon
 }
 .polaroids { grid-template-columns: repeat(3, minmax(0, 270px)); justify-content: space-around; }
 @media (max-width: 800px) { .polaroids { grid-template-columns: repeat(2, 1fr); gap: 2rem 1rem; } .cadre .note { font-size: 1.1rem; } }
+.geek { position: relative; z-index: 5; pointer-events: none; font-style: italic; font-size: clamp(1rem, 2vw, 1.35rem); max-width: 560px; text-align: center; margin: 0 1rem 1rem; text-shadow: 0 2px 12px #000; }
+.hero h1 { font-size: clamp(3.4rem, 11vw, 8.5rem); }
+.vers-photos { display: inline-block; margin-top: 2.5rem; color: var(--creme); font: italic 1.6rem var(--serif); text-decoration: none; border-bottom: 1px solid; }
+.vers-photos:hover { color: #f3df7c; }
+@media (max-width: 800px) {
+  .hero .vinyle-bloc { left: 66%; top: 62%; }
+  .hero .ticket { top: 66%; } .hero .ticket2 { top: 74%; }
+  .hero .cerises { left: 44%; top: 72%; }
+  .hero .grille { left: 74%; top: 80%; }
+  .hero .coupelle { top: 22%; left: 2%; }
+  .hero .fleur:nth-of-type(1) { top: 30%; }
+}

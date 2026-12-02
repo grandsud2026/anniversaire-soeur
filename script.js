@@ -4,7 +4,7 @@ const remplir = (cls, val) => document.querySelectorAll(cls).forEach(e => {
   e.textContent = cls === ".js-prenom" && e.closest(".pochette") ? val.toUpperCase() : val;
 });
 remplir(".js-prenom", C.prenom); remplir(".js-age", C.age); remplir(".js-date", C.date);
-document.title = C.prenom + " Archive · " + C.age;
+document.title = "Joyeux anniversaire " + C.prenom + " !";
 $("message").textContent = C.message;
 $("signature").textContent = C.signature;
 
@@ -49,7 +49,7 @@ function note(parent, texte, auteur, i) {
   if (auteur) { const a = document.createElement("span"); a.textContent = "— " + auteur; n.appendChild(a); }
   parent.appendChild(n);
 }
-C.raisons.forEach((r, i) => note($("raisons"), r, null, i));
+if ($("raisons")) C.raisons.forEach((r, i) => note($("raisons"), r, null, i));
 if (!C.proches.length) $("bloc-proches").remove();
 else C.proches.forEach((p, i) => note($("proches"), p.mot, p.nom, i + 2));
 

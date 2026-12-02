@@ -13,20 +13,20 @@
 
 <nav>
   <a href="#accueil">Accueil</a>
-  <a href="#souvenirs">Les souvenirs</a>
-  <a href="#messages">Les messages</a>
   <a href="#lettre">La lettre</a>
+  <a href="#souvenirs">Les photos</a>
 </nav>
 
 <header class="hero" id="accueil">
-  <h1><span class="js-prenom">Natalia</span><br>Archive</h1>
-  <p class="sous-titre"><span class="js-age">21</span> ans · <span class="js-date">02.12.2026</span></p>
+  <p class="geek">C'est toi la geek, donc je me sentais obligée de faire un site internet pour te souhaiter un…</p>
+  <h1>Joyeux<br>anniversaire</h1>
+  <p class="sous-titre"><span class="js-prenom">Natalia</span> · <span class="js-age">21</span> ans · <span class="js-date">02.12.2026</span></p>
 
   <!-- Perles -->
   <div class="objet perles" style="--x:3%;--y:14%;--r:-12deg" id="perles"></div>
 
   <!-- Post-it -->
-  <div class="objet postit" style="--x:26%;--y:13%;--r:-4deg">
+  <div class="objet postit" style="--x:20%;--y:11%;--r:-4deg">
     <span>joyeux<br>anniv ♡</span>
   </div>
 
@@ -73,7 +73,7 @@
   </svg>
 
   <!-- Vinyle + pochette -->
-  <div class="objet vinyle-bloc" style="--x:64%;--y:40%;--r:-6deg">
+  <div class="objet vinyle-bloc" style="--x:72%;--y:44%;--r:-6deg">
     <div class="vinyle"></div>
     <div class="pochette">
       <b class="js-prenom">NATALIA</b><b class="js-prenom">NATALIA</b><b class="js-prenom">NATALIA</b>
@@ -83,13 +83,13 @@
   </div>
 
   <!-- Ticket -->
-  <div class="objet ticket" style="--x:18%;--y:60%;--r:-10deg">
+  <div class="objet ticket" style="--x:13%;--y:63%;--r:-10deg">
     <small>ADMIT ONE · BIRTHDAY</small>
     <strong><span class="js-date">02.12.2026</span></strong>
     <small>SIÈGE <span class="js-age">21</span> · RANG A</small>
     <div class="codebarre"></div>
   </div>
-  <div class="objet ticket ticket2" style="--x:28%;--y:68%;--r:8deg">
+  <div class="objet ticket ticket2" style="--x:22%;--y:73%;--r:8deg">
     <small>ENTRÉE · FÊTE</small>
     <strong>PG<span class="js-age">21</span></strong>
     <small>NATALIA &amp; CO</small>
@@ -99,7 +99,7 @@
   <div class="objet coupelle" style="--x:0%;--y:58%;--r:0deg"><span>♡</span></div>
 
   <!-- Cerises -->
-  <svg class="objet cerises" style="--x:53%;--y:68%;--r:-8deg;--w:120px" viewBox="0 0 120 140">
+  <svg class="objet cerises" style="--x:58%;--y:72%;--r:-8deg;--w:120px" viewBox="0 0 120 140">
     <path d="M60 10 Q 40 50 35 95 M60 10 Q 80 60 85 100" stroke="#5a3b1d" stroke-width="3" fill="none"/>
     <path d="M60 10 C 75 0 100 5 108 20 C 90 25 70 22 60 10Z" fill="#5fae45"/>
     <circle cx="35" cy="105" r="24" fill="#c8102e"/><circle cx="85" cy="110" r="24" fill="#b30d27"/>
@@ -107,47 +107,44 @@
   </svg>
 
   <!-- Mots croisés -->
-  <div class="objet grille" style="--x:80%;--y:62%;--r:12deg" id="grille"></div>
+  <div class="objet grille" style="--x:84%;--y:70%;--r:12deg" id="grille"></div>
 
   <!-- Étiquette prix -->
-  <div class="objet etiquette" style="--x:66%;--y:76%;--r:-6deg"><span class="js-age">21</span> ans</div>
+  <div class="objet etiquette" style="--x:70%;--y:82%;--r:-6deg"><span class="js-age">21</span> ans</div>
 
   <button id="bouton-fete" class="objet bouton" style="--x:38%;--y:86%;--r:-3deg">souffler les bougies ✦</button>
 </header>
 
+<section class="archive" id="lettre">
+  <div class="intro">
+    <h2>Pour<br>toi</h2>
+    <p>Ma sœur, mon sang, ma vie.</p>
+  </div>
+  <div>
+    <div class="papier-lettre">
+      <p id="message"></p>
+      <p class="signature" id="signature"></p>
+    </div>
+    <a href="#souvenirs" class="vers-photos">regarder les photos ↓</a>
+  </div>
+</section>
+
 <section class="archive" id="souvenirs">
   <div class="intro">
-    <h2>Les<br>souvenirs</h2>
-    <p>Un petit morceau de nos archives, pour les <span class="js-age">21</span> ans de <span class="js-prenom">Natalia</span>.</p>
+    <h2>Nos<br>souvenirs</h2>
+    <p>De la morveuse à la femme que tu deviens : nos archives.</p>
   </div>
   <div class="polaroids" id="galerie"></div>
 </section>
 
-<section class="archive" id="messages">
-  <div class="intro">
-    <h2>Ce que<br>j'aime<br>chez toi</h2>
-    <p>Liste non exhaustive.</p>
-  </div>
-  <div class="notes" id="raisons"></div>
-</section>
 
-<section class="archive" id="lettre">
-  <div class="intro">
-    <h2>La<br>lettre</h2>
-    <p>À lire le 2 décembre.</p>
-  </div>
-  <div class="papier-lettre">
-    <p id="message"></p>
-    <p class="signature" id="signature"></p>
-  </div>
-</section>
 
 <section class="archive" id="bloc-proches">
   <div class="intro"><h2>Ils ont<br>un mot<br>pour toi</h2></div>
   <div class="notes" id="proches"></div>
 </section>
 
-<footer><span class="js-prenom">Natalia</span> Archive · <span class="js-date">02.12.2026</span> · fait avec amour</footer>
+<footer>Joyeux anniversaire <span class="js-prenom">Natalia</span> · <span class="js-date">02.12.2026</span> · fait avec amour</footer>
 
 <script src="contenu.js"></script>
 <script src="script.js"></script>
